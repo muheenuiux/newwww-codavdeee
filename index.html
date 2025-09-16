@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeAvadeo - NextGen Service Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Roboto',sans-serif;background:#0f0f1e;color:#fff;line-height:1.6;overflow-x:hidden;}
+  a{text-decoration:none;color:inherit;}
+  section{padding:80px 10%;}
+  h2{font-size:2.5rem;margin-bottom:20px;text-align:center;background:linear-gradient(90deg,#00ffea,#ff00ff);-webkit-background-clip:text;color:transparent;}
+  p{font-size:1rem;color:#ccc;text-align:center;max-width:800px;margin:0 auto 20px;}
+
+  /* HERO */
+  .hero{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:100vh; background:#111119; position:relative; overflow:hidden;
+  }
+  .hero::before{
+    content:''; position:absolute; top:0; left:0; width:100%; height:100%;
+    background:url('https://www.transparenttextures.com/patterns/cubes.png');
+    opacity:0.05; animation:floatBG 30s linear infinite;
+  }
+  @keyframes floatBG{0%{background-position:0 0;}100%{background-position:1000px 1000px;}}
+  .hero h1{
+    font-size:3rem;margin-bottom:20px;text-align:center;
+    background:linear-gradient(90deg,#00ffea,#ff00ff);
+    -webkit-background-clip:text;color:transparent;
+  }
+  .hero p{font-size:1.2rem;margin-bottom:40px;color:#aaa;text-align:center;}
+
+  /* TEAM */
+  .hero .team{display:flex; flex-wrap:wrap; gap:20px; justify-content:center;}
+  .team-member{
+    background:rgba(255,255,255,0.05); backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.1); border-radius:15px;
+    padding:20px; text-align:center; width:220px; cursor:pointer;
+    transition:0.4s; position:relative; overflow:hidden;
+  }
+  .team-member:hover{transform:scale(1.05); border-color:#00ffea; box-shadow:0 0 20px #00ffea;}
+  .team-member img{width:100px;height:100px;border-radius:50%;margin-bottom:15px;object-fit:cover;}
+  .team-member h4{margin-bottom:5px;color:#00ffea;}
+  .team-member p{font-size:0.9rem;color:#ccc;}
+  .team-member .expand-content{
+    display:none; margin-top:15px; text-align:left; font-size:0.9rem; color:#ddd;
+    animation:fadeIn 0.5s ease;
+  }
+  .team-member.active .expand-content{display:block;}
+  .team-member .close-btn{
+    margin-top:10px; padding:5px 10px; border:none; border-radius:6px;
+    background:#00ffea; color:#000; font-weight:bold; cursor:pointer;
+  }
+  .team-member .close-btn:hover{background:#ff00ff; color:#fff;}
+
+  /* SERVICES */
+  .services{background:#111119;}
+  .service-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px;}
+  .service-card{
+    background:rgba(255,255,255,0.05); backdrop-filter:blur(10px); border-radius:15px;
+    padding:30px; text-align:center; cursor:pointer;
+    transition:0.4s; position:relative; overflow:hidden;
+  }
+  .service-card:hover{transform:translateY(-10px) scale(1.03); border:1px solid #00ffea; box-shadow:0 0 20px #00ffea;}
+  .service-card h3{color:#00ffea; margin-bottom:10px;}
+  .service-card p{color:#ccc; font-size:0.9rem;}
+  .service-card .expand-content{
+    display:none; margin-top:15px; text-align:left; font-size:0.9rem; color:#ddd;
+    animation:fadeIn 0.5s ease;
+  }
+  .service-card.active .expand-content{display:block;}
+  .service-card .close-btn{
+    margin-top:10px; padding:5px 10px; border:none; border-radius:6px;
+    background:#00ffea; color:#000; font-weight:bold; cursor:pointer;
+  }
+  .service-card .close-btn:hover{background:#ff00ff; color:#fff;}
+
+  /* PORTFOLIO */
+  .portfolio-filters{display:flex; justify-content:center; flex-wrap:wrap; gap:10px;margin-bottom:30px;}
+  .filter-btn{
+    padding:10px 20px;border:none;border-radius:10px;background:#1f1f2e;color:#fff;cursor:pointer;transition:0.3s;
+  }
+  .filter-btn.active, .filter-btn:hover{background:#00ffea;color:#000;}
+  .portfolio-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px;}
+  .portfolio-card{
+    border-radius:15px; overflow:hidden; cursor:pointer; position:relative;
+    transition:transform 0.5s, box-shadow 0.5s;
+  }
+  .portfolio-card img{width:100%; display:block; height:200px; object-fit:cover; transition:transform 0.5s;}
+  .portfolio-card:hover img{transform:scale(1.1);}
+  .portfolio-card:hover{transform:translateY(-10px) rotateY(5deg); box-shadow:0 0 20px #ff00ff;}
+
+  /* CONTACT */
+  .contact form{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:15px;}
+  .contact input, .contact textarea{padding:15px;border-radius:10px;border:none;background:#1f1f2e;color:#fff;}
+  .contact button{padding:15px;border:none;border-radius:10px;background:#00ffea;color:#000;font-weight:bold;cursor:pointer;transition:0.3s;}
+  .contact button:hover{background:#ff00ff; color:#fff;}
+
+  /* FOOTER */
+  footer{text-align:center;padding:40px 0;color:#777;border-top:1px solid rgba(255,255,255,0.1);}
+
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>CodeAvadeo</h1>
+  <p>We bring your ideas to life. UI/UX, Game Development, VFX, 3D Modelling, Digital Marketing, Photography, Videography, Networking, and Accounting.</p>
+  <div class="team">
+    <div class="team-member" data-member="Alex">
+      <img src="https://i.pravatar.cc/100?img=1">
+      <h4>Alex</h4><p>VFX & 3D Artist</p>
+      <div class="expand-content">
+        <p>Alex is a passionate VFX and 3D artist with 5+ years of experience creating stunning effects, animations, and models for films and games.</p>
+        <button class="close-btn">Close</button>
+      </div>
+    </div>
+    <div class="team-member" data-member="Sarah">
+      <img src="https://i.pravatar.cc/100?img=2">
+      <h4>Sarah</h4><p>UI/UX Designer</p>
+      <div class="expand-content">
+        <p>Sarah crafts intuitive and futuristic user experiences, focusing on seamless design for apps and websites.</p>
+        <button class="close-btn">Close</button>
+      </div>
+    </div>
+    <div class="team-member" data-member="Ryan">
+      <img src="https://i.pravatar.cc/100?img=3">
+      <h4>Ryan</h4><p>Game Developer</p>
+      <div class="expand-content">
+        <p>Ryan builds immersive, interactive games across PC, mobile, and console platforms using modern engines.</p>
+        <button class="close-btn">Close</button>
+      </div>
+    </div>
+    <!-- Add bios for Mia, Leo, Emma, Jake same way -->
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+<h2>Our Services</h2>
+<p>Explore the range of services we offer to make your business futuristic and standout.</p>
+<div class="service-grid">
+  <div class="service-card" data-service="uiux">
+    <h3>UI/UX Design</h3><p>Interactive & intuitive designs.</p>
+    <div class="expand-content">
+      <p>We design interfaces that are futuristic and easy to use. Our process involves:</p>
+      <ul>
+        <li>Wireframing & Prototyping</li>
+        <li>Usability Testing</li>
+        <li>Modern design systems</li>
+      </ul>
+      <button class="close-btn">Back</button>
+    </div>
+  </div>
+  <div class="service-card" data-service="game">
+    <h3>Game Development</h3><p>Immersive interactive games.</p>
+    <div class="expand-content">
+      <p>From concept to launch, we create games with:</p>
+      <ul>
+        <li>Cross-platform development</li>
+        <li>3D environments</li>
+        <li>Multiplayer features</li>
+      </ul>
+      <button class="close-btn">Back</button>
+    </div>
+  </div>
+  <!-- Add similar expand-content for other services -->
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio">
+<h2>Our Portfolio</h2>
+<p>Click a team member above to filter their projects. Click "All Projects" below to show all.</p>
+<div class="portfolio-filters">
+  <button class="filter-btn active" data-filter="all">All Projects</button>
+</div>
+<div class="portfolio-grid">
+  <div class="portfolio-card" data-member="Alex"><img src="https://via.placeholder.com/400x300?text=Alex+Project+1"></div>
+  <div class="portfolio-card" data-member="Sarah"><img src="https://via.placeholder.com/400x300?text=Sarah+Project+1"></div>
+  <div class="portfolio-card" data-member="Ryan"><img src="https://via.placeholder.com/400x300?text=Ryan+Project+1"></div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+<h2>Contact Us</h2>
+<p>Get in touch to discuss your next project or collaboration.</p>
+<form>
+  <input type="text" placeholder="Your Name" required>
+  <input type="email" placeholder="Your Email" required>
+  <textarea rows="5" placeholder="Your Message" required></textarea>
+  <button type="submit">Send Message</button>
+</form>
+</section>
+
+<!-- FOOTER -->
+<footer>&copy; 2025 CodeAvadeo. All Rights Reserved.</footer>
+
+<script>
+/* Expand / Collapse Logic */
+function setupExpandableCards(selector){
+  document.querySelectorAll(selector).forEach(card=>{
+    card.addEventListener('click', e=>{
+      if(e.target.classList.contains('close-btn')) return;
+      // Collapse others
+      document.querySelectorAll(selector).forEach(c=>c.classList.remove('active'));
+      // Expand this
+      card.classList.add('active');
+    });
+    card.querySelector('.close-btn').addEventListener('click', e=>{
+      e.stopPropagation();
+      card.classList.remove('active');
+    });
+  });
+}
+setupExpandableCards('.team-member');
+setupExpandableCards('.service-card');
+
+/* Portfolio filtering */
+const portfolioCards=document.querySelectorAll('.portfolio-card');
+function filterPortfolio(member){
+  portfolioCards.forEach(card=>{
+    if(member==='all' || card.dataset.member===member){
+      card.style.display='block';
+    }else{
+      card.style.display='none';
+    }
+  });
+}
+document.querySelectorAll('.team-member').forEach(member=>{
+  member.addEventListener('dblclick',()=>{filterPortfolio(member.dataset.member);});
+});
+document.querySelector('[data-filter="all"]').addEventListener('click',()=>{filterPortfolio('all');});
+</script>
+
+</body>
+</html>
